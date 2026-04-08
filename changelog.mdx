@@ -1,0 +1,158 @@
+---
+title: Changelog
+description: Track the latest updates and improvements to Resso.ai.
+---
+
+## Recent Updates
+
+Stay informed about the latest releases. Check this page regularly for new features, bug fixes, and improvements.
+
+<Update label="2024-10-15" description="v1.3.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added real-time collaboration for shared documentation workspaces
+- Introduced version history with diff viewer for page changes
+- New search filters for tags and custom metadata
+
+## Improvements
+
+- Enhanced performance of page rendering by `>30%`
+- Better mobile responsiveness for the documentation editor
+- Updated UI components with improved accessibility support
+
+## Bug Fixes
+
+- Fixed search indexing issues on large documentation sites
+- Resolved export failures for documents with embedded images
+- Corrected keyboard navigation in the sidebar menu
+
+</Update>
+
+<Update label="2024-09-20" description="v1.2.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Integrated webhook support for custom automation workflows
+- Added template gallery for quick documentation starters
+- Support for custom domains on published documentation sites
+
+## Bug Fixes
+
+- Fixed authentication token refresh loops
+- Resolved file upload limits exceeding `100MB`
+- Patched cross-site scripting vulnerability in user inputs
+
+</Update>
+
+<Update label="2024-08-10" description="v1.1.0" tags={["feature", "breaking"]}>
+
+## New Features
+
+- Full-text search across all documentation pages
+- API endpoints for programmatic documentation management
+- Dark mode toggle with automatic system preference detection
+
+## Breaking Changes
+
+- Updated API authentication to use `{API_KEY}` header instead of query param
+- Removed legacy `v1` endpoints; migrate to `v2`
+
+## Bug Fixes
+
+- Fixed page preview rendering glitches
+- Improved error handling for invalid markdown syntax
+
+</Update>
+
+## Upgrade Instructions
+
+To upgrade Resso.ai, follow these steps. Always back up your data first.
+
+<Steps>
+  <Step title="Check Current Version" icon="check">
+
+    Use the CLI or API to verify your installed version.
+
+    <CodeGroup tabs="JavaScript,cURL">
+      ```javascript
+      const response = await fetch('https://api.example.com/v2/version', {
+        headers: { 'Authorization': `Bearer ${YOUR_API_KEY}` }
+      });
+      const data = await response.json();
+      console.log(data.version); // e.g., "1.3.0"
+      ```
+      ```bash
+      curl -H "Authorization: Bearer YOUR_API_KEY" \
+           https://api.example.com/v2/version
+      ```
+    </CodeGroup>
+
+  </Step>
+  <Step title="Download Latest" icon="download">
+
+    Fetch the latest release from the dashboard.
+
+    Visit `https://dashboard.example.com/releases` and download the package matching your platform.
+
+  </Step>
+  <Step title="Install Update" icon="settings">
+
+    <Tabs>
+      <Tab title="npm" icon="package">
+        ```bash
+        npm install ressoai@latest
+        ```
+      </Tab>
+      <Tab title="Docker" icon="docker">
+        ```bash
+        docker pull ressoai:latest
+        docker run -p 3000:3000 ressoai:latest
+        ```
+      </Tab>
+    </Tabs>
+
+  </Step>
+  <Step title="Verify" icon="check-circle">
+
+    Restart services and test key features like search and exports.
+
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+
+Subscribe to the RSS feed at `/changelog/rss.xml` or join the Discord community for instant notifications on new releases.
+
+</Callout>
+
+## Upcoming Changes
+
+Preview what's coming next. These features are in active development.
+
+<Columns cols={2}>
+  <Card title="AI-Powered Summaries" icon="zap" href="/guides/ai-features">
+    Automatically generate page summaries and key takeaways using AI.
+  </Card>
+  <Card title="Advanced Analytics" icon="bar-chart-3" href="/guides/analytics">
+    Track documentation usage, popular pages, and reader engagement.
+  </Card>
+</Columns>
+
+<Expandable title="Migration Guide for Breaking Changes" default-open="false">
+
+If upgrading from `v1.0`, update your API calls:
+
+```javascript
+// Old
+fetch('https://api.example.com/v1/docs?key=YOUR_KEY')
+
+// New
+fetch('https://api.example.com/v2/docs', {
+  headers: { 'Authorization': `Bearer ${YOUR_API_KEY}` }
+})
+```
+
+Review all endpoints in the [API Reference](/api-reference).
+
+</Expandable>

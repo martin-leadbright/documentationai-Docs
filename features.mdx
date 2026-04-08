@@ -1,0 +1,129 @@
+---
+title: Core Features of Resso.ai
+description: Explore the main capabilities of Resso.ai for building and maintaining your documentation.
+---
+
+## Overview
+
+Resso.ai provides powerful tools to create, collaborate on, and customize your documentation. You can build professional docs sites with ease, manage versions, and ensure content stays organized and searchable. Key features include intuitive editing, real-time collaboration, advanced search, and extensive customization.
+
+<Columns cols={2}>
+  <Card title="Document Creation" icon="edit-3" href="#document-creation">
+    Create and edit markdown files with live previews.
+  </Card>
+  <Card title="Version Control" icon="git-branch" href="#version-control">
+    Track changes and collaborate with your team.
+  </Card>
+  <Card title="Search & Organization" icon="search" href="#search-organization">
+    Find content quickly with full-text search.
+  </Card>
+  <Card title="Customization" icon="palette" href="#customization">
+    Tailor your docs with themes and components.
+  </Card>
+</Columns>
+
+## Document Creation and Editing
+
+Build your documentation using a rich editor that supports MDX, markdown, and embedded components. You get live previews, syntax highlighting, and auto-save to streamline your workflow.
+
+<Steps>
+  <Step title="Create New Doc" icon="plus">
+    Navigate to your workspace and click the `New Document` button.
+  </Step>
+  <Step title="Edit Content" icon="edit">
+    Use the visual editor or switch to markdown mode for advanced formatting.
+  </Step>
+  <Step title="Preview & Publish" icon="eye">
+    Preview changes in real-time, then publish to make them live.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Enable auto-save in settings to prevent losing work during edits.
+</Callout>
+
+## Version Control and Collaboration
+
+Resso.ai integrates version control similar to Git, allowing you to branch, merge, and review changes. Invite team members for real-time co-editing.
+
+<Tabs>
+  <Tab title="Branching" icon="git-branch">
+    Create branches for features:
+    
+````javascript
+// Example branch creation via API
+const response = await fetch('https://api.resso.ai/v1/branches', {
+  method: 'POST',
+  headers: { 'Authorization': 'Bearer YOUR_TOKEN' },
+  body: JSON.stringify({ name: 'feature/docs-v2' })
+});
+````
+  </Tab>
+  <Tab title="Merge Requests" icon="git-merge">
+    Review and approve changes with comments.
+    
+````javascript
+// Merge via API
+await fetch('https://api.resso.ai/v1/branches/feature/docs-v2/merge', {
+  method: 'POST',
+  headers: { 'Authorization': 'Bearer YOUR_TOKEN' }
+});
+````
+  </Tab>
+</Tabs>
+
+## Search and Organization
+
+Organize docs with folders, tags, and a powerful search engine. Full-text search indexes all content for instant results.
+
+| Feature | Description | Benefit |
+|---------|-------------|---------|
+| Folders | Nested organization | Easy navigation |
+| Tags | Multi-label support | Quick filtering |
+| Search | Full-text with highlights | Find anything fast |
+
+Use the search API for custom integrations:
+
+<CodeGroup tabs="JavaScript,Python">
+```javascript
+const results = await fetch('https://api.resso.ai/v1/search?q=authentication');
+```
+```python
+import requests
+response = requests.get('https://api.resso.ai/v1/search', params={'q': 'authentication'})
+```
+</CodeGroup>
+
+## Customization Options
+
+Tailor your docs site with themes, custom domains, and MDX components. Adjust layouts, colors, and navigation to match your brand.
+
+<Expandable title="Advanced Theming" default-open="false">
+  Customize via config file:
+  
+````json
+{
+  "theme": {
+    "primaryColor": "#04a4ec",
+    "logo": "/logo.svg"
+  },
+  "navigation": {
+    "sidebar": true,
+    "search": true
+  }
+}
+````
+</Expandable>
+
+<Callout kind="info">
+  Visit [Resso.ai dashboard](https://dashboard.resso.ai) to apply customizations instantly.
+</Callout>
+
+<Columns cols={2}>
+  <Card title="Next: Quickstart" icon="book-open" href="/quickstart">
+    Get started with your first doc.
+  </Card>
+  <Card title="API Reference" icon="code" href="/api-reference">
+    Integrate programmatically.
+  </Card>
+</Columns>

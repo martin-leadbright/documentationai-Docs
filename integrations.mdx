@@ -1,0 +1,148 @@
+---
+title: Integrations and Extensions
+description: Connect Resso.ai with third-party tools to enhance your documentation workflow.
+---
+
+## Overview
+
+Resso.ai supports seamless integrations with popular tools to streamline your documentation processes. You can sync content with GitHub for version control, access our API for custom extensions, set up webhooks for real-time notifications, and embed external content directly into your docs.
+
+<Columns cols={2}>
+  <Card title="GitHub Sync" icon="github" href="/integrations/github">
+    Automatically sync your documentation repository with Resso.ai.
+  </Card>
+  <Card title="API Access" icon="code" href="/integrations/api">
+    Build custom tools using our REST API.
+  </Card>
+  <Card title="Webhooks" icon="zap" href="/integrations/webhooks">
+    Receive instant updates on doc changes.
+  </Card>
+  <Card title="Embed Content" icon="link" href="/integrations/embeds">
+    Pull in live data from external sources.
+  </Card>
+</Columns>
+
+## GitHub Integration
+
+Connect your GitHub repository to Resso.ai to enable automatic syncing of Markdown files. This keeps your documentation in sync with your codebase.
+
+<Steps>
+  <Step title="Create GitHub App" icon="settings">
+    In your GitHub account, navigate to Settings > Developer settings > GitHub Apps. Create a new app with permissions for repository contents and metadata.
+  </Step>
+  <Step title="Configure Webhook" icon="zap">
+    Add the Resso.ai webhook URL: `https://api.example.com/v1/webhooks/github`. Set content type to `application/json`.
+  </Step>
+  <Step title="Connect in Resso.ai" icon="link">
+    In your Resso.ai dashboard, go to Integrations > GitHub. Paste your App ID, Private Key, and Installation ID.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Use a dedicated GitHub App for production to avoid rate limits.
+</Callout>
+
+## API Access for Custom Extensions
+
+Build custom integrations using Resso.ai's REST API. Generate an API key from your account settings.
+
+<ParamField path="api_key" param-type="string" required="true">
+  Your secret API key. Store securely.
+</ParamField>
+
+<ParamField header="Authorization" param-type="string" required="true">
+  Bearer token: `Authorization: Bearer YOUR_API_KEY`.
+</ParamField>
+
+<CodeGroup tabs="JavaScript,Python">
+  ```javascript
+  const response = await fetch('https://api.example.com/v1/docs', {
+    headers: {
+      'Authorization': 'Bearer YOUR_API_KEY',
+      'Content-Type': 'application/json'
+    }
+  });
+  const docs = await response.json();
+  console.log(docs);
+  ```
+  ```python
+  import requests
+
+  headers = {
+      'Authorization': 'Bearer YOUR_API_KEY',
+      'Content-Type': 'application/json'
+  }
+  response = requests.get('https://api.example.com/v1/docs', headers=headers)
+  docs = response.json()
+  print(docs)
+  ```
+</CodeGroup>
+
+## Webhook Setup
+
+Set up webhooks to receive notifications on events like doc updates or publishes.
+
+<Tabs>
+  <Tab title="Node.js Listener" icon="nodejs">
+    ```javascript
+    const express = require('express');
+    const app = express();
+    app.use(express.json());
+
+    app.post('/webhook', (req, res) => {
+      console.log('Event:', req.body.event);
+      console.log('Data:', req.body.data);
+      res.status(200).send('OK');
+    });
+
+    app.listen(3000, () => console.log('Webhook ready'));
+    ```
+  </Tab>
+  <Tab title="Python Flask" icon="python">
+    ```python
+    from flask import Flask, request
+
+    app = Flask(__name__)
+
+    @app.route('/webhook', methods=['POST'])
+    def webhook():
+        print('Event:', request.json['event'])
+        print('Data:', request.json['data'])
+        return 'OK', 200
+
+    if __name__ == '__main__':
+        app.run(port=3000)
+    ```
+  </Tab>
+</Tabs>
+
+Configure your webhook URL in Resso.ai settings: `https://your-webhook-url.com/webhook`.
+
+## Embedding External Content
+
+Embed live content from tools like Figma, YouTube, or Notion using our embed block.
+
+<Expandable title="Advanced Embed Options" default-open="false">
+  Use iframes for custom embeds:
+
+  ```html
+  <iframe src="https://www.figma.com/embed?embed_host=share&url=https://www.figma.com/file/ABC123" width="100%" height="600"></iframe>
+  ```
+
+  Ensure the source allows embedding to avoid CORS issues.
+</Expandable>
+
+```mermaid
+sequenceDiagram
+  participant U as User
+  participant R as Resso.ai
+  participant G as GitHub
+  U->>R: Push changes
+  R->>G: Sync repo
+  G->>R: Webhook confirm
+  R->>U: Updated docs
+```
+
+<Callout kind="info">
+  Check our [API reference](/api-reference) for full endpoint details.
+</Callout>

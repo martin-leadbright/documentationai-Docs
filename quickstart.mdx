@@ -1,0 +1,134 @@
+---
+title: Getting Started with Resso.ai
+description: Set up your account and create your first documentation space in just a few minutes.
+---
+
+## Prerequisites
+
+Before you begin, ensure you have the following:
+
+<Callout kind="info">
+
+- A modern web browser like Chrome, Firefox, or Safari
+- An email address for account verification
+- Optional: A GitHub account for version control integration
+
+</Callout>
+
+## Sign Up and Log In
+
+Create your Resso.ai account in under a minute. Resso.ai supports multiple authentication methods for flexibility.
+
+<Tabs>
+  <Tab title="Email & Password" icon="mail">
+    Visit [https://app.resso.ai/signup](https://app.resso.ai/signup) and enter your details.
+
+    <Steps>
+      <Step title="Enter Details" icon="user">
+        Provide your email, full name, and a strong password.
+      </Step>
+      <Step title="Verify Email" icon="check-circle">
+        Check your inbox and click the verification link.
+      </Step>
+      <Step title="Log In" icon="log-in">
+        Return to [https://app.resso.ai/login](https://app.resso.ai/login) and sign in.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Google OAuth" icon="chrome">
+    Click "Sign up with Google" on the signup page. Grant permissions when prompted.
+  </Tab>
+  <Tab title="GitHub" icon="github">
+    Select "Sign up with GitHub" and authorize the Resso.ai app.
+  </Tab>
+</Tabs>
+
+## Create Your First Documentation Workspace
+
+Once logged in, set up a new workspace to organize your docs.
+
+<Steps>
+  <Step title="New Workspace" icon="plus">
+    Click the "New Workspace" button in the top-right corner of the dashboard.
+  </Step>
+  <Step title="Configure Workspace" icon="settings">
+    Enter a name like "My Project Docs", select a template (e.g., "Starter Kit"), and choose visibility: public or private.
+  </Step>
+  <Step title="Customize" icon="edit-3">
+    Add your brand color `#04a4ec` in the settings panel.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Workspaces act as isolated spaces for different projects. You can create unlimited free workspaces.
+</Callout>
+
+## Navigate the Dashboard
+
+The Resso.ai dashboard provides quick access to your tools.
+
+| Section | Description | Icon |
+|---------|-------------|------|
+| Workspaces | List of your documentation spaces | `folder` |
+| Pages | Edit and organize doc pages | `file-text` |
+| Settings | Workspace configuration and integrations | `settings` |
+| Analytics | Page views and engagement metrics | `bar-chart-3` |
+
+Use the left sidebar to switch between workspaces. The search bar at the top finds pages instantly.
+
+## Basic Project Setup
+
+Integrate Resso.ai with your repo for seamless editing.
+
+<CodeGroup tabs="GitHub,GitLab">
+  ```bash
+  # Connect GitHub repo
+  git remote add resso https://github.com/your-username/your-repo.git
+  git push resso main
+  ```
+  ```bash
+  # Connect GitLab repo
+  git remote add resso https://gitlab.com/your-username/your-repo.git
+  git push resso main
+  ```
+</CodeGroup>
+
+In your workspace settings, paste your `{REPO_URL}` and `{API_KEY}` from Resso.ai integrations page.
+
+<Expandable title="Advanced: Webhook Setup" default-open="false">
+
+Set up webhooks for real-time syncs.
+
+```javascript
+// Example webhook payload handler
+app.post('/webhook', (req, res) => {
+  const event = req.body;
+  if (event.type === 'page_updated') {
+    console.log(`Page ${event.page.id} updated`);
+  }
+  res.status(200).send('OK');
+});
+```
+
+</Expandable>
+
+## Next Steps
+
+<Columns cols={2}>
+  <Card title="Documentation Basics" icon="book-open" href="/introduction">
+    Learn page creation, MDX components, and best practices.
+  </Card>
+  <Card title="Authentication" icon="shield" href="/authentication">
+    Secure your workspaces with API keys and OAuth.
+  </Card>
+  <Card title="Customization" icon="palette" href="/configuration">
+    Themes, custom domains, and advanced settings.
+  </Card>
+  <Card title="Changelog" icon="git-branch" href="/changelog" horizontal>
+    Stay updated with the latest features and fixes.
+  </Card>
+</Columns>
+
+<Callout kind="success">
+  Congratulations! You've set up your first Resso.ai workspace. Start editing pages now.
+</Callout>
